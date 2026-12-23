@@ -43,7 +43,7 @@ class WorkspaceTests(unittest.TestCase):
             "apps/web/.env.local", "apps/web/.env.production",
         }
         public = {
-            ".env.example", "apps/api/app/models/project.py", "package-lock.json",
+            ".env.example", "apps/api/app/models/project.py", "pnpm-lock.yaml", "pnpm-workspace.yaml",
             "apps/api/requirements-win-py313.lock", "apps/api/requirements-win-py314.lock",
             "apps/web/package.json", "apps/web/src/main.tsx", "apps/web/vite.config.ts",
         }
@@ -58,7 +58,13 @@ class WorkspaceTests(unittest.TestCase):
         root = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         self.assertEqual(root["workspaces"], ["apps/web"])
         web = json.loads((ROOT / "apps/web/package.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(web["dependencies"]), {"react", "react-dom"})
+        self.assertEqual(root["packageManager"], "pnpm@12.30.1")
+        workspace = (ROOT / "pnpm-workspace.yaml").read_text().splitlines()
+        for flag in ("pmOnFail: error", "runtimeOnFail: error", "ignoreScripts: true",
+                     "verifyStoreIntegrity: true", "minimumReleaseAgeStrict: true"):
+            self.assertIn(flag, workspace)
+        self.assertNotIn("minimumReleaseAgeExclude:", workspace)
+        self.assertEqual(set(web["dependencies"]), {"react", "react-dom", "lucide-react"})
         self.assertEqual(set(web["devDependencies"]), {
             "vite", "@vitejs/plugin-react", "typescript", "@types/node",
             "@types/react", "@types/react-dom", "tailwindcss", "@tailwindcss/vite",

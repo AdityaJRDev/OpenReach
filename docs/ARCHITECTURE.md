@@ -1,7 +1,7 @@
 # Architecture — local-first modular monolith
 
 ## Stack
-React, Vite and TypeScript with Tailwind CSS, selective shadcn/ui components and Lucide. Add charts only when useful. FastAPI/Pydantic, SQLAlchemy 2, Alembic, SQLite WAL and HTTPX share the research pipeline. Use npm and Python venv/pip. Defer feed parsing, scheduling, optional Ollama over HTTP (M4), Vitest and Playwright until needed. Verify versions and locks before implementation.
+React, Vite and TypeScript with Tailwind CSS, selective shadcn/ui components and Lucide. Add charts only when useful. FastAPI/Pydantic, SQLAlchemy 2, Alembic, SQLite WAL and HTTPX share the research pipeline. Use standalone pnpm 12.30.1 and Python venv/pip. Defer feed parsing, scheduling, optional Ollama over HTTP (M4), Vitest and Playwright until needed. Verify versions and locks before implementation.
 
 ## Topology
 ```mermaid
@@ -19,9 +19,9 @@ flowchart TD
   L --> E
   E --> DB
 ```
-**Development.** Vite serves the React SPA and forwards only the exact `/api/v1` path and slash-delimited descendants to the configured FastAPI endpoint. Keep the original browser Origin for validation. Bind strictly to loopback and fail on port conflicts. Use relative API URLs. Disable unnecessary cross-origin access and restrict dev file serving to frontend files.
+**Development.** Vite serves the React SPA and forwards only the exact `/api/v1` path and slash-delimited descendants to the configured FastAPI endpoint. Keep the original browser Origin for validation. Bind strictly to loopback and fail on port conflicts. Use relative API URLs. Disable unnecessary cross-origin access and restrict dev file serving to frontend files. HMR and WebSockets are off. Only Vite's exact installed env module is allowed through the filesystem URL prefix. The application reads relative API URLs, with no client environment injection. Refresh after editing.
 
-**Local production.** Type-check first, then run the Vite build separately. Package only the public `apps/web/dist` output alongside the API. FastAPI serves both on the API port. No persistent Node server, Vite preview, SSR or production proxy. Reserve the entire `/api` namespace before SPA routing, including unknown endpoints and unsupported methods. Only HTML navigations to UI routes may receive the shell. Missing assets must return 404. Keep the API independently usable before the UI exists in M1.2.
+**Local production.** Type-check first, then run the Vite build separately. Package only the public `apps/web/dist` output alongside the API. FastAPI serves both on the API port. No persistent Node server, Vite preview, SSR or production proxy. Reserve the entire `/api` namespace before SPA routing, including unknown endpoints and unsupported methods. Only HTML navigations to UI routes may receive the shell. Missing assets must return 404. The API runs independently when dist is absent. A fixed page allowlist matches the History API routes. Public output consists of the HTML shell, compiled JavaScript and CSS, and license notices. The session check gates the dashboard. Future data must always be authorized by FastAPI.
 
 All listeners bind to loopback. Remote hosting requires independent approval and threat review. FastAPI owns sessions, authorization, provider credentials and database writes. Client rendering changes none of the evidence, jobs or AI contracts.
 
@@ -41,7 +41,7 @@ apps/api/{migrations,tests,requirements.in,requirements-dev.in}
 docs/ scripts/ tests/e2e/ .github/workflows/
 data/  # ignored, local only
 ```
-The private npm workspace covers `apps/web`. Python uses one ignored root `.venv`. See [M1.1 dependency review](M1_DEPENDENCIES.md) for the proposed pins and approval gate. Shared types generated from OpenAPI later; avoid duplicated models. No separate vector service, Redis, message broker or microservices. Source SDK deferred until interfaces stabilize.
+The private pnpm workspace covers `apps/web`. Python uses one ignored root `.venv`. See [M1.1 dependency review](M1_DEPENDENCIES.md) for the verified pins and frozen installation. Shared types generated from OpenAPI later; avoid duplicated models. No separate vector service, Redis, message broker or microservices. Source SDK deferred until interfaces stabilize.
 
 ## Data flow
 Project + queries -> source search/page -> normalize sanitized text + canonical identity -> dedupe -> deterministic keyword/exclusion filter -> optional bounded LLM classification -> validated evidence -> project-scoped opportunity score -> list/group/report -> user-reviewed reply -> manual engagement status. Ingest raw data only when permitted; deletion propagates through derivations and exports are user responsibility.

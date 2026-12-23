@@ -1,0 +1,15 @@
+packages:
+  - apps/web
+pmOnFail: error
+runtimeOnFail: error
+ignoreScripts: true
+verifyStoreIntegrity: true
+strictPeerDependencies: true
+autoInstallPeers: false
+nodeVersion: 22.24.0
+engineStrict: true
+saveExact: true
+childConcurrency: 1
+networkConcurrency: 2
+updateNotifier: false
+minimumReleaseAgeStrict: true

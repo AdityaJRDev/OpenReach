@@ -7,7 +7,7 @@
 | D01 | Accepted direction: evidence-first market intelligence + customer discovery, broader than lead generation | Useful before and after launch; test real user value before expansion |
 | D02 | Accepted direction: free + optional BYOK, self-hosted as independent deployment mode | no mandatory API bill; actual access restricted |
 | D03 | Constraint: ₹0 mandatory incremental software/service cost, existing hardware | no cloud fallback; existing Codex and electricity excluded |
-| D04 | Constraint: Windows <local-path>, 8 GB RAM / 4 GB VRAM | optimize native dev; portable paths for other users |
+| D04 | Constraint: Windows D:\OpenReach, 8 GB RAM / 4 GB VRAM | optimize native dev; portable paths for other users |
 | D05 | Proposed: modular monolith Next.js/FastAPI/SQLite | simplest shared pipeline; reconsider only with measured bottleneck |
 | D06 | Proposed: npm + venv/pip instead of pnpm/uv initially | installed tools reduce setup; verify lock/reproducibility and dependency compatibility |
 | D07 | Proposed: one small Ollama model optional; keyword-only fallback | 1.5B candidate, not quality guarantee; benchmark before final model |
@@ -31,7 +31,7 @@ The owner approved the following choices for M1.1. These entries supersede the p
 | A02 | Accept D05, a local modular monolith with Next.js, React, TypeScript, FastAPI, SQLAlchemy, Alembic and SQLite | Share the research pipeline. Revisit if measured resource use requires changes. |
 | A03 | Accept D06, existing npm and Python venv/pip | Pin direct dependencies. Review before installation and lock for reproducibility. Tool upgrades require approval. |
 | A04 | Configurable loopback endpoints | Default to 127.0.0.1 on 3000 for web, 8765 for API and 11434 for optional future Ollama. Existing services occupy 8000/8001. Never terminate them. |
-| A05 | Use <local-path> and favor D: storage | Resolve paths from the project root. Keep large files and approved caches on D: where practical. |
+| A05 | Use D:\OpenReach and favor D: storage | Resolve paths from the project root. Keep large files and approved caches on D: where practical. |
 | A06 | Incremental database schema | Start with migration infrastructure in M1.2. Add domain tables as features require. |
 | A07 | Lite development profile | One test worker and sequential heavy tasks. Measure headroom again before installation. D10 retention and quotas remain proposals. |
 | A08 | Accept D16 for the single-user local MVP | Loopback, secure sessions, Host and Origin checks, CSRF and a restricted proxy. Telemetry disabled. No server deployment. |
@@ -45,7 +45,7 @@ These decisions apply to M1.1 preparation. C01 supersedes only the frontend fram
 | ID | Approved scope | Conditions |
 |---|---|---|
 | B01 | Conditional dependency approval | Present the revised Vite inventory before installation and obtain installation approval. Verify compatibility, security, licenses and locks before using dependencies. |
-| B02 | Portable security-patched supported Node.js with bundled npm if needed | Verify official checksums. Use `<local-path>`, preserving global Node and PATH. No setup at this gate. |
+| B02 | Portable security-patched supported Node.js with bundled npm if needed | Verify official checksums. Use `D:\DevTools\Node`, preserving global Node and PATH. No setup at this gate. |
 | B03 | Read-only review of patched Python releases | Require official Windows x64 installers and compatible binary wheels. A new interpreter or replacement requires separate approval. |
 | B04 | Verified patched pip | Project venv only. Preserve global pip. |
 | B05 | D: storage | Keep project caches, temporary files, dependencies and venv local. Application configuration stays portable. |
@@ -72,6 +72,14 @@ See [architecture](ARCHITECTURE.md), [hardware policy](HARDWARE_CONSTRAINTS.md) 
 | E04 | Read-only stability investigation | Monitor memory, commit, paging, free disk and process growth. Only lightweight sequential work while growth continues. |
 
 M1.2 implementation choices under E03 are documented for review. Health is public only behind loopback, Host and Origin checks. Interactive one-use pairing establishes one eight-hour session, invalidated on restart or replacement. One worker owns the session. The empty-database migration creates only the workspace root and revision table. Retention stays unset pending D10. Revisit the session contract before multi-user or remote operation.
+
+## 2026-12-23 — owner authorizations F01–F05
+
+- F01 accepted M1.2. The local backend checkpoint is `f90ee347c4d06ebf3920627237a404599573c031`. No web commit or publication authorized.
+- F02 replaces npm for web work with the verified standalone Windows x64 pnpm 12.30.1 and retained portable Node 22.24.0. Existing global tools stay unchanged. No automatic manager or runtime switching.
+- F03 approved the reviewed web inventory and selected UI additions subject to lock verification. Use Lucide React 1.94.0 to respect the release-age gate and locally adapted shadcn/ui Input and Skeleton. No CLI, extra router or new test framework. [Verification](M1_DEPENDENCIES.md#verified-web-setup).
+- F04 continues read-only stability checks. The NVIDIA service recovery loop remains unresolved. No process, driver or Windows changes authorized.
+- F05 approved M1.3 after tooling verification. Use relative requests, in-memory CSRF and a browser theme preference. Serve local production through FastAPI. Research modules remain planned. Stop before M1.4.
 
 ## Decision record template
 ID, date, status (proposed/accepted/rejected/superseded), context, alternatives, chosen approach, consequences, evidence, owner approval, revisit condition. Never silently overwrite prior decisions; supersede with a new record.

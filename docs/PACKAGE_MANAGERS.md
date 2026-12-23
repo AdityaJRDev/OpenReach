@@ -1,5 +1,7 @@
 # Frontend package manager review — 2026-12-23
 
+**F02 outcome, 2026-12-23.** Adopted verified standalone pnpm 12.30.1 for Windows x64. See [installation and evidence](M1_DEPENDENCIES.md#verified-web-setup). The comparison below predates approval.
+
 **Recommendation for owner review.** Prefer the official standalone pnpm 12.30.1 Windows x64 ZIP for an isolated evaluation. Keep installation and web resolution deferred. No replacement has been installed, no web lock has been generated and no frontend architecture has changed.
 
 ## Evidence and tradeoffs

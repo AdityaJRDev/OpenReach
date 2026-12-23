@@ -10,20 +10,20 @@ Statuses: [ ] pending, [x] verified done. Do not mark complete based on generate
 - [x] M0.5 Owner reviewed assessment and approved A01–A10 for M1.1 only. License/name remain provisional.
 
 ## M1 — foundation
-- [ ] M1.1 Add workspace directories, safe .env.example, ignore data/secrets and versioned configs; lock dependencies after approval. Test npm/Python compatibility and record installation sizes.
+- [x] M1.1 Add workspace directories, safe .env.example, ignore data/secrets and versioned configs; lock dependencies after approval. Test pnpm/Node/Python compatibility and record installation sizes.
   - [x] M1.1.1 Verify existing main, preserve Git metadata and remove confirmed diagnostic only.
   - [x] M1.1.2 Prepare minimal directories, private npm workspace and Python inputs.
   - [x] M1.1.3 Prepare safe example and test ignore boundaries, proposed defaults and direct pins. Runtime validation belongs to M1.2/M1.3.
   - [x] M1.1.4 Review candidate registry metadata, wheels, scripts, advisory coverage, licenses and estimated sizes. See [dependency review](M1_DEPENDENCIES.md).
-  - [ ] M1.1.5 [Revised inventory and commands](M1_DEPENDENCIES.md) approved under B01–B07 and C01–C02. Web installation subsequently deferred by owner.
+  - [x] M1.1.5 [Revised inventory and commands](M1_DEPENDENCIES.md) approved under B01–B07 and C01–C02. The npm hold was superseded by F02–F03 for standalone pnpm.
     - [x] Verify portable Node 22.24.0 and CPython 3.14.11 x64 on D:. Check npm bundle advisories before use.
     - [x] Verify and lock Python wheels. Install in isolation, check imports and inventory, reproduce offline, run tests and measure sizes.
-    - [ ] Resolve npm component advisory findings and obtain permission to resume. Recheck resources, review web lock, install, reproduce and measure.
+    - [x] Verify standalone pnpm, review both lock sections, install frozen, reproduce offline and measure. Bundled npm remains unused.
   - [x] E01 Record Python foundation checkpoint 6aa5a1e after review. M1.1 remains open.
   - [x] E02 Compare package managers without installing them. See [findings](PACKAGE_MANAGERS.md).
-  - [ ] M1.1.6 Finalize full verification after web installation and reproduction.
+  - [x] M1.1.6 Verified 43 installed Windows packages, fresh offline reproduction, type check and production build.
 - [x] M1.2 Authorized independently under E03 after E04 resource checks. FastAPI factory, typed config, pairing, session and CSRF enforcement, loopback guards, structured errors, offline health, SQLite transactions, WAL, FK enforcement and initial Alembic migration tested. See [progress evidence](PROGRESS.md).
-- [ ] M1.3 React + TypeScript shell, Tailwind, selective shadcn/ui and Lucide. Vite development proxy limited to /api/v1 and descendants. Accessible sidebar, theme, error/empty states. Verify type checking, build and health in both modes. FastAPI serves compiled UI without Node. Test deep links, missing assets, API errors, proxy boundaries and absence of client secrets.
+- [x] M1.3 React + TypeScript shell, Tailwind, selective shadcn/ui and Lucide. Vite development proxy limited to /api/v1 and descendants. Accessible sidebar, theme, error/empty states. Verify type checking, build and health in both modes. FastAPI serves compiled UI without Node. Test deep links, missing assets, API errors, proxy boundaries and absence of client secrets. See the [verification log](PROGRESS.md) for scope and remaining visual QA.
 - [ ] M1.4 Native scripts and dev instructions, CI baseline, test commands. Acceptance: reproducible startup/shutdown, no duplicate services; record resource usage.
 
 ## M2 — offline vertical slice

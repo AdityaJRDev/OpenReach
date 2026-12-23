@@ -12,6 +12,7 @@ from .api.v1.routes import router
 from .core.config import Settings
 from .core.security import Sessions, authenticate
 from .db.database import Database
+from .web import public_file
 
 log = logging.getLogger("openreach")
 ERRORS = {
@@ -78,7 +79,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         request.state.request_id = str(uuid4())
         try:
             status = reject(request, settings)
-            response = error(request, status) if status else await call_next(request)
+            response = error(request, status) if status else None
+            if response is None and settings.mode == "local":
+                response = public_file(request)
+            if response is None:
+                response = await call_next(request)
         except Exception:
             # Never forward exception text, URLs, headers or user content to logs.
             response = error(request, 500)

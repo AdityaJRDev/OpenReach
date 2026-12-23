@@ -1,7 +1,15 @@
 {
   "name": "@openreach/web",
   "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test --test-concurrency=1 tests/client.test.ts tests/views.test.mjs"
+  },
   "dependencies": {
+    "lucide-react": "1.94.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

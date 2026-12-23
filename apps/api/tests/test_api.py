@@ -42,7 +42,8 @@ def test_health_and_safe_errors(run_api):
         assert a.json() == {"version": "0.1.0", "db": "ok"}
         assert a.headers["x-request-id"] != "not-trusted"
         assert a.headers["x-request-id"] != (await client.get(HEALTH)).headers["x-request-id"]
-        for route in ("/", "/docs", "/openapi.json", "/api/unknown", HEALTH + "/"):
+        denied(await client.get("/", headers={"accept": "application/json"}), 404)
+        for route in ("/docs", "/openapi.json", "/api/unknown", HEALTH + "/"):
             denied(await client.get(route, headers={"accept": "text/html"}), 404)
         denied(await client.post(HEALTH, headers={"origin": ORIGIN}), 405)
         denied(await client.get(HEALTH + "?secret=value"), 422)
