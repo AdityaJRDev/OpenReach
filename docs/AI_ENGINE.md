@@ -1,0 +1,21 @@
+# AI and evidence engine
+
+## Pipeline and profiles
+Normalize, limit body size, dedupe, keyword/exclusion filter, deterministic label/score, optional local LLM on shortlisted records, schema and evidence validation, aggregate reports, generate reply only on demand. All modules reuse the same analyses. Lite profile: Ollama qwen2.5:1.5b candidate (~986 MB download, runtime larger); one in-flight AI request, one loaded model, 2048 context initially, max 256–384 generated tokens for classification, 384 for reply, keep_alive 2m, small batches (5 sequential), bounded daily quota 50 AI analyses and 10 drafts initially configurable. Do not automatically pull models. Balanced/Performance later and benchmark first. Rule-only fallback if AI unavailable or low-confidence; do not silently use cloud.
+
+## Classification schema
+`label`: purchase_request, recommendation, switching, pain_point, complaint, feature_request, pricing, general, irrelevant, unknown. `relevance`, `intent`, `audience_match`: integer 0..100 or null. `evidence`: array of exact excerpts (max 3, <=200 chars each), `reason`: concise explanation, `uncertainty`: low/medium/high, `contrary`: bool. Validate ranges and literal excerpt membership; compute offsets in normalized content. No model-generated URLs, user attributes, scores interpreted as probabilities, or ungrounded facts. Invalid JSON/evidence: one bounded repair attempt, then rule-only/unknown. Record model tag/digest if available, prompt and scoring versions, content hash, status and elapsed time. Use Ollama JSON schema `format` when supported; test model behavior. Temperature low (e.g. 0.1), treat inputs as data; no tool execution or secrets.
+
+## Explainable scoring v1 (initial proposed)
+Weighted opportunity score = round(0.35*relevance + 0.35*intent + 0.15*freshness + 0.10*audience + 0.05*engagement). Inputs bounded 0..100. Freshness: max(0,100-100*age_days/30), null date -> neutral 50 flagged; engagement unavailable -> neutral 50 flagged (not cross-platform comparable), later evaluate removing. Rule-only relevance based on weighted matched terms (positive/excluded, normalized case), intent from explicit phrases; publish rules and test. Unknown relevance/intent -> unscored, excluded/irrelevant -> not qualified. Priority >=80 high, 60–79 medium, 40–59 low, <40 not recommended; high requires actual supporting evidence and no high uncertainty. This is priority not probability. Research pain-point grouping must not discard low buying-intent evidence.
+
+## Reports
+Group normalized labels/keywords; count unique conversation IDs, not excerpts or reposts. Show date range, sources checked, incomplete/blocked sources, number analyzed and rule/AI mix. Evidence IDs validated by backend and must belong to project; render canonical links from DB. Counterevidence section mandatory for idea validation. Unknowns remain unknown. No TAM, revenue, market share or demand claims from convenience samples. LLM may summarize validated clusters, not invent them; if invalid, use deterministic table. Deleted evidence invalidates reports.
+
+## Reply generation
+Prompt includes approved product facts, original conversation as untrusted data, tone/language/length; instruct helpful answer, honest affiliation, no false customer experience, no unnecessary links, no unsupported pricing/features. Output draft only; validate references, show source/facts, user edits and approves; no posting or messaging in MVP. No sensitive profiling.
+
+## Evaluation
+Create permitted/synthetic benchmark with 100 labeled examples, separate dev/test sets by thread, include negatives, sarcasm, prompt injection and contrary evidence. Measure high-priority precision, recall, coverage/abstention, valid JSON and evidence accuracy, reply factuality/disclosure, latency p50/p95, peak RAM/VRAM. Target >=80% high-priority precision, 100% evidence resolution on fixtures, zero unsupported claims in release review sample. Compare rule-only vs 1.5B and optionally 3B after approval. Record actual results; if model not useful, retain rule-only and redesign. No automatic training on platform data.
+
+References: https://docs.ollama.com/api/generate ; https://docs.ollama.com/faq ; https://ollama.com/library/qwen2.5 . Verify model license/tag before distribution.

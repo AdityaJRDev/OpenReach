@@ -1,0 +1,31 @@
+# Security and privacy requirements
+
+## Threat model
+Untrusted websites/posts/feeds and CSVs; malicious prompt injection; localhost cross-origin/DNS rebinding; leaked credentials; costly API abuse; compromised dependency; unauthorized network exposure; deletion failures. Single-user trusted OS account does not mean arbitrary websites may access localhost services.
+
+| Risk | Required control |
+|---|---|
+| Local API abuse | Loopback only, explicit Host/Origin allowlist by mode, restricted development proxy, per-install high-entropy secret, HttpOnly SameSite session cookie, CSRF on mutations and restrictive CORS. Never use wildcard credentials. |
+| SSRF | only http/https public URLs; reject credentials in URL, local/private/link-local/reserved IPs including IPv6, cloud metadata and unsafe ports; validate DNS resolution and each redirect, prevent rebinding by pinning validated address or safe transport; bounded redirect/time/body limits; block if validation impossible |
+| XSS / HTML | sanitize source HTML to plain text; React escaping; safe link scheme, no raw unsanitized HTML; CSP where applicable |
+| CSV injection | escape formula-leading = + - @ and control chars in exports; bounded import, no macro execution |
+| Prompt injection | structured untrusted input, no tools/shell/network/secrets exposed to LLM, validate outputs/evidence against DB, user approval; prompts alone not a security boundary |
+| Credentials | OS keyring preferred; otherwise authenticated encryption with separate key outside repo/DB; no plaintext in source config, response, logs or backups; revoke/rotate; never store payment cards |
+| SQL / isolation | parameterized ORM, scoped resource authorization, FK constraints and validation |
+| Paid calls | explicit consent, policy gate, zero default budget, worst-case reservation, bounded retries, mock tests |
+| Supply chain | lockfiles, dependency audit, verify downloads, minimal dependencies, no unreviewed install scripts; separate CI secrets |
+| Data retention | collect minimum permitted public data, no personal enrichment, source deletion propagation and export notice; local user controls deletion and backup retention |
+
+## Frontend boundary (C01)
+Check Host at both listeners, including development WebSocket upgrades. Verify the browser Origin for mutations at the API even behind Vite. Restrict development proxying to the exact `/api/v1` path or its descendants at a fixed loopback destination. Reject ambiguous paths and prefix lookalikes. Deny unexpected hosts even when the dev server accepts IP literals by default. Do not expose the repository root, secrets, source data or provider keys through Vite or compiled assets.
+
+In packaged mode expose only compiled public assets and the API through FastAPI. Test direct UI navigation, missing assets, forged Host/Origin, invalid session and CSRF, unknown API routes with HTML Accept headers, unsupported methods and unauthorized requests. No API response may fall through to index.html.
+
+## Logging and storage
+Safe error codes, request IDs, counts/timings only by default. Redact bearer tokens, URLs with secret query strings, prompts and post bodies. DB is not encrypted by default; document OS disk encryption options and access controls. Secrets separately stored. No mandatory telemetry; no automatic cloud inference. Export only permitted content; disclose local backup and shared export deletion limits.
+
+## Public hosting gate (later)
+Do not expose local dev server or Ollama port publicly. Before server/team mode: threat review, TLS reverse proxy, authentication (Argon2id for local passwords if used), session expiry, CSRF, workspace authorization, secure cookies, RBAC, rate limits, secrets management, backup restore and independent security tests. No multi-user claims before implementation.
+
+## Security acceptance
+Test blocked localhost/private URLs, redirects and IPv6, forged origins, oversized payloads, invalid IDs, prompt injection, CSV formulas, key redaction, deletion cascade, budget refusal and cancellation. Security failures block release. Publish disclosure instructions and SECURITY.md at repository root before public launch (this planning file is not a disclosure endpoint).

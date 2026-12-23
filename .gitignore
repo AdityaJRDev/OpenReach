@@ -1,0 +1,55 @@
+# Secrets / local config
+.env
+.env.*
+!/.env.example
+*.pem
+*.key
+credentials.json
+# Local data and models
+data/
+backups/
+exports/
+/models/
+# Keep Python app/models/ available for ORM source code.
+*.safetensors
+*.pfx
+*.p12
+.secrets/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.gguf
+*.log
+# Node / frontend
+node_modules/
+.next/
+.vite/
+out/
+coverage/
+.turbo/
+*.tsbuildinfo
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+# Tests/builds/caches
+playwright-report/
+test-results/
+dist/
+build/
+.cache/
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

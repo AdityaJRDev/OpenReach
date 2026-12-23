@@ -1,0 +1,17 @@
+# Platform compliance and source review
+
+Reviewed public technical/policy references on 2026-12-19; no platform permission or contract has been obtained. This is a product risk register, not legal advice. Recheck terms before implementation, each release, and when policies change. Open-source code does not grant access to third-party data. User credentials do not grant permission for every use case.
+
+## Mandatory policy gate
+Each adapter has documented intended use, current terms URLs/date, allowed endpoints, commercial/research use permission, AI inference and training rules, caching/retention/deletion, display/export rules, authentication scope, rate limits, owner approval. State: unreviewed, blocked, approved_for_scope, expired. Default unreviewed/disabled. No network calls except explicit approved scope. If terms are unclear or authorization unavailable, use synthetic fixtures and permitted user input. No scraping, proxy/account rotation, browser automation to bypass APIs or quotas, CAPTCHA bypass, unofficial endpoints, bulk unsolicited outreach or impersonation. No training models on source content absent permission. Human review does not override platform anti-spam rules.
+
+## Source-specific notes
+- Reddit: commercial access requires explicit permission/separate agreement; current developer policy may require Developer Platform and restrict new access. Do not assume legacy 100 requests/min applies to this project. Manual user inputs are not a loophole around terms. Keep integration blocked until specific approval and retention/deletion process. https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data ; https://redditinc.com/policies/data-api-terms ; https://redditinc.com/policies/developer-terms ; https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy
+- X: pay-per-use credits, current rates in official console; no guaranteed recurring free access. Approved use and policy scope still required; no automatic replies in MVP. https://docs.x.com/x-api/getting-started/pricing ; https://developer.x.com/en/developer-terms/agreement-and-policy (recheck current location and automation rules before integration).
+- HN: public official API and Algolia search exist; review intended reuse, attribution, commercial and AI processing rights separately. https://github.com/HackerNews/API ; https://hn.algolia.com/api . No blanket reuse permission inferred.
+- Bluesky: documented public AppView endpoints and provider limits; verify specific search auth and allowed processing. https://endpoints.bsky.app/ ; https://github.com/bluesky-social/bsky-docs/blob/main/docs/advanced-guides/rate-limits.md ; https://bsky.social/about/support/tos (verify current terms).
+- RSS: feed availability does not grant all reuse rights. Publisher-specific terms; limit storage/redisplay, preserve attribution and opt-out. No full-text scraping behind feed.
+- Manual imports: user attests right to use, attribution retained when available; do not automate harvesting. Avoid personal/sensitive data, private messages and private community content.
+
+## Release checklist
+Review sources and licenses, document disabled capabilities, add deletion/retention tests, test cost gate, check provider rate limits, add end-user policy disclosures, no misleading claims of broad coverage. Source permission may be a blocker to automatic discovery; project still supports permitted manual/offline analysis. If all live sources blocked, do not market automatic discovery as available.
