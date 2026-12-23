@@ -19,8 +19,10 @@ Statuses: [ ] pending, [x] verified done. Do not mark complete based on generate
     - [x] Verify portable Node 22.24.0 and CPython 3.14.11 x64 on D:. Check npm bundle advisories before use.
     - [x] Verify and lock Python wheels. Install in isolation, check imports and inventory, reproduce offline, run tests and measure sizes.
     - [ ] Resolve npm component advisory findings and obtain permission to resume. Recheck resources, review web lock, install, reproduce and measure.
-  - [ ] M1.1.6 Finalize evidence after installation. Only after M1.1 succeeds, review staged files before the B07 local baseline commit. Request separate M1.2 authorization.
-- [ ] M1.2 FastAPI skeleton, config, local auth/origin guard and health test; SQLite session/migration with foreign keys. Acceptance: health works offline, origin rejection tested, migration from empty DB.
+  - [x] E01 Record Python foundation checkpoint 6aa5a1e after review. M1.1 remains open.
+  - [x] E02 Compare package managers without installing them. See [findings](PACKAGE_MANAGERS.md).
+  - [ ] M1.1.6 Finalize full verification after web installation and reproduction.
+- [x] M1.2 Authorized independently under E03 after E04 resource checks. FastAPI factory, typed config, pairing, session and CSRF enforcement, loopback guards, structured errors, offline health, SQLite transactions, WAL, FK enforcement and initial Alembic migration tested. See [progress evidence](PROGRESS.md).
 - [ ] M1.3 React + TypeScript shell, Tailwind, selective shadcn/ui and Lucide. Vite development proxy limited to /api/v1 and descendants. Accessible sidebar, theme, error/empty states. Verify type checking, build and health in both modes. FastAPI serves compiled UI without Node. Test deep links, missing assets, API errors, proxy boundaries and absence of client secrets.
 - [ ] M1.4 Native scripts and dev instructions, CI baseline, test commands. Acceptance: reproducible startup/shutdown, no duplicate services; record resource usage.
 

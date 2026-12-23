@@ -25,6 +25,12 @@ Use UUID text primary keys for app rows, UTC ISO timestamps, integer bools/check
 | audit_logs | id, workspace_id FK, action, object_type, object_id, timestamp, safe_metadata_json |
 | notifications | id, workspace_id FK, type, safe_payload_json, read_at, created_at (later) |
 
+## Implemented in M1.2
+
+Revision 0001 creates only workspaces and Alembic metadata. No seeded workspace, customer data or retention policy. The SQLite file is openreach.sqlite3 in the configured local data directory. Startup uses a caller-owned connection and explicit transaction to migrate an empty database. It validates an existing revision and required workspace columns, failing closed on an unknown schema. Future upgrades to populated databases require a separate backup and migration plan.
+
+Each connection sets foreign_keys=ON, WAL and busy_timeout (3000 ms by default). Use Database.transaction() for a scoped SQLAlchemy session with commit on normal exit and rollback on exceptions. Shutdown disposes the pool. Downgrade tests run only on disposable databases.
+
 ## Relationships and indexes
 Workspace -> projects/sources/conversations; project -> keywords/competitors/opportunities/evidence/reports; opportunity -> analyses/drafts/engagements; report <-> evidence. Index project/status/score, conversation source/published_at, job state/next_run_at, evidence conversation_id. Cross-project evidence must be rejected. Normalize URL cautiously; preserve canonical source identity. Near-duplicate grouping later; never merge distinct sources based solely on identical text.
 

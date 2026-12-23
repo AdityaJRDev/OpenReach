@@ -62,5 +62,16 @@ See [architecture](ARCHITECTURE.md), [hardware policy](HARDWARE_CONSTRAINTS.md) 
 - B02 portable Node 22.24.0 with npm 10.9.9 was verified and extracted. A follow-up advisory review identified affected versions of tar, glob and minimatch in the npm bundle. The owner subsequently deferred npm installation and limited remaining work to Python. This supersedes permission to install the web subset. Do not resolve the web lock or install packages until the owner reopens that work. See [findings](M1_DEPENDENCIES.md#toolchain-status).
 - B07 remains conditional on completion of both dependency sets and staged review. M1.2 is still gated.
 
+## 2026-12-23 — controlled milestone revision
+
+| ID | Owner authorization | Effect |
+|---|---|---|
+| E01 | Partial foundation checkpoint before backend work | Exception to B07 for this local checkpoint only. E01 records the verified Python setup without declaring M1.1 complete. Machine diagnostics and private paths excluded. |
+| E02 | Read-only package manager review | [Comparison](PACKAGE_MANAGERS.md) recommends evaluating the standalone pnpm release. No package manager switch, install or frontend resolution approved. C01 unchanged. |
+| E03 | Proceed independently with M1.2 | Supersedes the earlier sequencing gate. Implement the loopback backend now. M1.3 requires approval. |
+| E04 | Read-only stability investigation | Monitor memory, commit, paging, free disk and process growth. Only lightweight sequential work while growth continues. |
+
+M1.2 implementation choices under E03 are documented for review. Health is public only behind loopback, Host and Origin checks. Interactive one-use pairing establishes one eight-hour session, invalidated on restart or replacement. One worker owns the session. The empty-database migration creates only the workspace root and revision table. Retention stays unset pending D10. Revisit the session contract before multi-user or remote operation.
+
 ## Decision record template
 ID, date, status (proposed/accepted/rejected/superseded), context, alternatives, chosen approach, consequences, evidence, owner approval, revisit condition. Never silently overwrite prior decisions; supersede with a new record.

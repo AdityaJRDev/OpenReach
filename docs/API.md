@@ -35,5 +35,18 @@ Development requests use the browser origin on 127.0.0.1:3000 and the restricted
 | GET/PATCH /settings | profile, retention, AI defaults; no plaintext keys |
 | GET /ai/models | local configured model metadata; explicit provider refresh |
 
+## Local session and health (M1.2)
+
+Only these four operations are implemented. The table above includes future contracts. No request body or query parameters are accepted yet. Request IDs are generated on the server, returned as X-Request-ID and included in structured errors. Responses are marked no-store. Generate OpenAPI locally through `create_app().openapi()`. Interactive docs and public schema routes are disabled.
+
+| Operation | Requirements | Result |
+|---|---|---|
+| GET /api/v1/health | Local guards, no session required | 200 with version and db=ok after schema and revision checks, or 503 DATABASE_UNAVAILABLE |
+| POST /api/v1/session | Exact Origin and Authorization header with Bearer plus interactive pairing code | 201 with csrf_token and HttpOnly SameSite=Strict session cookie scoped to /api/v1. Consumes code and replaces any previous session. |
+| GET /api/v1/session | Valid session cookie | 200 with csrf_token for the current session |
+| DELETE /api/v1/session | Valid session cookie, exact Origin and X-CSRF-Token | 204, invalidates session and expires cookie |
+
+The Host must be the exact API authority (default 127.0.0.1:8765). Origin, if supplied, must be http://127.0.0.1:8765 in local mode or http://127.0.0.1:3000 in development mode with defaults. The future proxy must set the upstream Host and preserve browser Origin. Missing Origin is allowed only for GET and HEAD. No credentialed CORS. Invalid sessions and invalid or replayed codes return 401. Policy and CSRF failures return 403. Unexpected query parameters return 422 and nonempty or chunked body framing returns 413.
+
 ## Example discovery response
 `202 {"job_id":"<uuid>","state":"queued"}`. Job poll interval 2–5s with backoff, stop when terminal. Job create accepts `Idempotency-Key` scoped to workspace/operation and request hash; mismatch returns 409. Jobs may be partial success with per-source errors and counts; never disguise blocked sources as empty results. No publishing endpoint in MVP. Analytics and schedule endpoints added with later tasks and contract tests. Document exact max payloads and scopes in OpenAPI as implemented.

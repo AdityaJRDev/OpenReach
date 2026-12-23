@@ -16,6 +16,12 @@ Untrusted websites/posts/feeds and CSVs; malicious prompt injection; localhost c
 | Supply chain | lockfiles, dependency audit, verify downloads, minimal dependencies, no unreviewed install scripts; separate CI secrets |
 | Data retention | collect minimum permitted public data, no personal enrichment, source deletion propagation and export notice; local user controls deletion and backup retention |
 
+## M1.2 local API
+
+The supported entry point binds IPv4 loopback only, disables forwarded headers, WebSockets and access logging, and validates the API Host plus one configured Origin. The API independently checks the peer. Use only under the trusted local OS account. A local program with that account's file access can also request pairing. Keep the data directory under private OS permissions. Loopback HTTP offers no transport encryption. Cookies are host scoped and shared across ports, so do not run untrusted services on the same host. No remote deployment.
+
+An interactive command generates a short-lived 256-bit pairing secret and stores only its timestamp and SHA-256 verifier under the installation's ignored data directory. Issuing another code replaces the verifier. A successful exchange consumes it and creates a new random session cookie and separate CSRF token. Only the session digest, token and expiry are held in memory by one worker. GET health and POST pairing are the only public routes. Other registered operations require a live session and unsafe methods also require the CSRF header. Logs contain only generated IDs and status codes for requests. No raw URLs, exceptions or credentials. Revisit before changing the worker model or accepting request bodies.
+
 ## Frontend boundary (C01)
 Check Host at both listeners, including development WebSocket upgrades. Verify the browser Origin for mutations at the API even behind Vite. Restrict development proxying to the exact `/api/v1` path or its descendants at a fixed loopback destination. Reject ambiguous paths and prefix lookalikes. Deny unexpected hosts even when the dev server accepts IP literals by default. Do not expose the repository root, secrets, source data or provider keys through Vite or compiled assets.
 
